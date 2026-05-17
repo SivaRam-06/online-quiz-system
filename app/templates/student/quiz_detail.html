@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }} - QuizAura{% endblock %}
+{% block content %}
+<div class="card rounded-4 shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <h3>{{ quiz.title }}</h3>
+            <p class="text-muted">{{ quiz.category }} · {{ quiz.duration }} min · Passing score {{ quiz.passing_score }}%</p>
+        </div>
+        <span class="badge bg-success">{{ quiz.is_active and 'Open' or 'Closed' }}</span>
+    </div>
+    <p>{{ quiz.description }}</p>
+    <ul class="list-unstyled mb-4">
+        <li><strong>Total marks:</strong> {{ quiz.total_marks }}</li>
+        <li><strong>Negative marking:</strong> {{ quiz.negative_mark }}</li>
+        <li><strong>Questions:</strong> {{ quiz.questions|length }}</li>
+    </ul>
+    <form action="{{ url_for('student.start_quiz', quiz_id=quiz.id) }}" method="GET">
+        <button class="btn btn-primary">Start Quiz</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Quiz attempt - QuizAura{% endblock %}
+{% block content %}
+<div class="row gx-4">
+    <div class="col-lg-8">
+        <div class="card rounded-4 shadow-sm p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4>{{ quiz.title }}</h4>
+                    <p class="text-muted">Question {{ questions|length }} | Time remaining <span id="timer"></span></p>
+                </div>
+                <span class="badge bg-primary">In progress</span>
+            </div>
+            <div id="question-content"></div>
+            <div class="mt-4 d-flex justify-content-between">
+                <button id="prevBtn" class="btn btn-outline-secondary">Previous</button>
+                <button id="nextBtn" class="btn btn-outline-secondary">Next</button>
+            </div>
+            <form id="submitForm" action="{{ url_for('student.submit_quiz', attempt_id=attempt.id) }}" method="POST" class="mt-4">
+                {{ csrf_token() }}
+                <button type="submit" class="btn btn-success w-100">Submit quiz</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card rounded-4 shadow-sm p-4 mb-4">
+            <h5 class="mb-3">Progress</h5>
+            <div class="progress mb-3"><div id="progressBar" class="progress-bar bg-success" role="progressbar" style="width:0%"></div></div>
+            <h6 class="mb-2">Questions</h6>
+            <div id="questionList" class="list-group"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const questions = {{ questions|tojson }};
+const attemptId = {{ attempt.id }};
+const totalTime = {{ quiz.duration }} * 60;
+let currentIndex = 0;
+let timer = totalTime;
+
+const state = questions.map(question => ({question_id: question.id, answer: null}));
+
+function formatTime(value) {
+    const minutes = Math.floor(value / 60);
+    const seconds = value % 60;
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function renderQuestion() {
+    const question = questions[currentIndex];
+    const container = document.getElementById('question-content');
+    const answers = state[currentIndex].answer;
+    let optionHtml = '';
+    question.options.forEach(option => {
+        optionHtml += `<div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="option" id="opt${option.id}" value="${option.id}" ${answers === option.id ? 'checked' : ''}>
+            <label class="form-check-label" for="opt${option.id}">${option.text}</label>
+        </div>`;
+    });
+    container.innerHTML = `<h5>${question.text}</h5>${optionHtml}`;
+    document.querySelectorAll('input[name=option]').forEach(input => {
+        input.addEventListener('change', () => saveAnswer(question.id, input.value));
+    });
+    renderProgress();
+}
+
+const csrfToken = '{{ csrf_token() }}';
+
+function saveAnswer(questionId, optionId) {
+    state[currentIndex].answer = Number(optionId);
+    const formData = new FormData();
+    formData.append('question_id', questionId);
+    formData.append('option_id', optionId);
+    fetch(`{{ url_for('student.save_answer', attempt_id=attempt.id) }}`, {
+        method:'POST',
+        headers: {'X-CSRFToken': csrfToken},
+        body: formData
+    }).then(() => console.log('Answer saved'));
+}
+
+function renderProgress() {
+    const list = document.getElementById('questionList');
+    list.innerHTML = '';
+    questions.forEach((question, index) => {
+        const active = index === currentIndex ? 'active' : '';
+        list.innerHTML += `<button class="list-group-item list-group-item-action ${active}" onclick="setQuestion(${index})">${index+1}. ${question.text.slice(0, 60)}...</button>`;
+    });
+    const progress = ((currentIndex + 1) / questions.length) * 100;
+    document.getElementById('progressBar').style.width = `${progress}%`;
+}
+
+function setQuestion(index) {
+    currentIndex = index;
+    renderQuestion();
+}
+
+function updateTimer() {
+    timer -= 1;
+    document.getElementById('timer').textContent = formatTime(timer);
+    if (timer <= 0) {
+        document.getElementById('submitForm').submit();
+    }
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => { if (currentIndex > 0) setQuestion(currentIndex - 1); });
+document.getElementById('nextBtn').addEventListener('click', () => { if (currentIndex < questions.length - 1) setQuestion(currentIndex + 1); });
+setQuestion(0);
+setInterval(updateTimer, 1000);
+</script>
+{% endblock %}

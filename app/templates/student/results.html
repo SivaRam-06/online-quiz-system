@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Results - QuizAura{% endblock %}
+{% block content %}
+<div class="card rounded-4 shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4>{{ attempt.quiz.title }} results</h4>
+            <p class="text-muted">Completed on {{ attempt.end_time.strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+        <span class="badge bg-success">Score {{ attempt.score }}</span>
+    </div>
+    <div class="row text-center g-4">
+        <div class="col-md-4"><div class="report-card p-4 rounded-4">Correct <strong>{{ attempt.correct_answers }}</strong></div></div>
+        <div class="col-md-4"><div class="report-card p-4 rounded-4">Incorrect <strong>{{ attempt.incorrect_answers }}</strong></div></div>
+        <div class="col-md-4"><div class="report-card p-4 rounded-4">Status <strong>{{ attempt.status }}</strong></div></div>
+    </div>
+    <div class="mt-5">
+        <h5>Question review</h5>
+        {% for answer in attempt.answers %}
+        <div class="review-item p-3 rounded-4 mb-3">
+            <p class="mb-2"><strong>{{ answer.question.text }}</strong></p>
+            <p class="mb-1">Your answer: {{ answer.option.text if answer.option else 'No answer' }}</p>
+            <p class="mb-0">Correct answer: {{ answer.question.options|selectattr('is_correct')|first.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Users - QuizAura{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>Students and admins</h4>
+</div>
+<div class="card rounded-4 shadow-sm p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role.name }}</td>
+                    <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <form action="{{ url_for('admin.update_role', user_id=user.id) }}" method="POST" class="d-flex gap-2">
+                            {{ csrf_token() }}
+                            <select name="role" class="form-select form-select-sm">
+                                <option value="Student" {{ user.role.name == 'Student' and 'selected' }} >Student</option>
+                                <option value="Admin" {{ user.role.name == 'Admin' and 'selected' }}>Admin</option>
+                            </select>
+                            <button class="btn btn-sm btn-primary">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Quizzes - QuizAura{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3>Available quizzes</h3>
+        <p class="text-muted">Filter quizzes by category or search to find the next challenge.</p>
+    </div>
+    <form class="d-flex" method="GET">
+        <input name="search" value="{{ search }}" class="form-control me-2" placeholder="Search quizzes" />
+        <button class="btn btn-primary">Search</button>
+    </form>
+</div>
+<div class="row g-4">
+    {% for quiz in quizzes %}
+    <div class="col-md-6 col-xl-4">
+        <div class="card quiz-card h-100 shadow-sm rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-secondary">{{ quiz.category }}</span>
+                <span class="text-muted">{{ quiz.duration }} min</span>
+            </div>
+            <h5>{{ quiz.title }}</h5>
+            <p class="text-muted">{{ quiz.description[:120] }}...</p>
+            <a href="{{ url_for('student.quiz_detail', quiz_id=quiz.id) }}" class="btn btn-outline-primary mt-auto">View quiz</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12"><p class="text-muted">No quizzes matched your search.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

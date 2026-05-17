@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - QuizAura{% endblock %}
+{% block content %}
+<div class="card rounded-4 shadow-sm p-4">
+    <h4 class="mb-4">{{ title }}</h4>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+            <div class="col-md-6">{{ form.title.label(class_='form-label') }}{{ form.title(class_='form-control') }}</div>
+            <div class="col-md-6">{{ form.category.label(class_='form-label') }}{{ form.category(class_='form-control') }}</div>
+            <div class="col-md-6">{{ form.duration.label(class_='form-label') }}{{ form.duration(class_='form-control') }}</div>
+            <div class="col-md-6">{{ form.passing_score.label(class_='form-label') }}{{ form.passing_score(class_='form-control') }}</div>
+            <div class="col-md-6">{{ form.total_marks.label(class_='form-label') }}{{ form.total_marks(class_='form-control') }}</div>
+            <div class="col-md-6">{{ form.negative_mark.label(class_='form-label') }}{{ form.negative_mark(class_='form-control') }}</div>
+            <div class="col-12">{{ form.description.label(class_='form-label') }}{{ form.description(class_='form-control', rows=4) }}</div>
+            <div class="col-12 form-check">{{ form.is_active(class_='form-check-input') }}{{ form.is_active.label(class_='form-check-label') }}</div>
+        </div>
+        <button class="btn btn-primary mt-4">Save</button>
+    </form>
+</div>
+{% endblock %}

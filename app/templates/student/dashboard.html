@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard - QuizAura{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm rounded-4 p-4 mb-4">
+            <h4 class="mb-3">Welcome back, {{ current_user.username }}.</h4>
+            <p class="text-muted">Continue practicing quizzes and review your analytics.</p>
+            <div class="row text-center mt-4">
+                <div class="col-md-4"><div class="metric-card p-3 rounded-4"> <h2>{{ total_attempts }}</h2><p>Attempts</p></div></div>
+                <div class="col-md-4"><div class="metric-card p-3 rounded-4"> <h2>{{ average_score }}%</h2><p>Average score</p></div></div>
+                <div class="col-md-4"><div class="metric-card p-3 rounded-4"> <h2>{{ quizzes|length }}</h2><p>Active quizzes</p></div></div>
+            </div>
+        </div>
+        <div class="card shadow-sm rounded-4 p-4 mb-4">
+            <h5 class="mb-3">Recent attempts</h5>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Quiz</th><th>Score</th><th>Status</th><th>Completed</th></tr></thead>
+                    <tbody>
+                        {% for attempt in attempts %}
+                        <tr>
+                            <td>{{ attempt.quiz.title }}</td>
+                            <td>{{ attempt.score }}</td>
+                            <td>{{ attempt.status }}</td>
+                            <td>{{ attempt.end_time.strftime('%Y-%m-%d') if attempt.end_time else 'In progress' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4">No attempts yet. Start a quiz to see your results.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm rounded-4 p-4 mb-4">
+            <h5 class="mb-3">Available quizzes</h5>
+            <div class="list-group list-group-flush">
+                {% for quiz in quizzes %}
+                <a href="{{ url_for('student.quiz_detail', quiz_id=quiz.id) }}" class="list-group-item list-group-item-action py-3">{{ quiz.title }} <span class="badge bg-primary float-end">{{ quiz.duration }}m</span></a>
+                {% else %}
+                <div class="text-muted">No quizzes available.</div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card shadow-sm rounded-4 p-4">
+            <h5 class="mb-3">Leaderboard preview</h5>
+            <p class="text-muted">See how you rank among top participants.</p>
+            <a href="{{ url_for('student.leaderboard') }}" class="btn btn-outline-primary w-100">View leaderboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

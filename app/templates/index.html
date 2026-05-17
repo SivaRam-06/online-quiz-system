@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}QuizAura - Modern Exam Platform{% endblock %}
+
+{% block content %}
+<section class="hero pb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold">Build knowledge, prove skills, and compete in real-time quizzes.</h1>
+            <p class="lead text-muted">A modern quiz platform for students and administrators with smart reporting, timed exams, and analytics.</p>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">Start learning</a>
+            <a href="{{ url_for('student.quizzes') }}" class="btn btn-outline-light btn-lg">Browse quizzes</a>
+        </div>
+        <div class="col-lg-6 text-center">
+            <div class="hero-card p-4 shadow-lg rounded-4 bg-gradient">
+                <h2 class="fw-semibold">Popular quizzes</h2>
+                <div class="list-group list-group-flush">
+                    {% for quiz in featured %}
+                    <a href="{{ url_for('student.quiz_detail', quiz_id=quiz.id) }}" class="list-group-item list-group-item-action bg-transparent text-white border-0 py-3">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>{{ quiz.title }}</strong>
+                                <div class="small text-white-75">{{ quiz.category }} · {{ quiz.duration }} min</div>
+                            </div>
+                            <span class="badge bg-light text-dark">{{ quiz.passing_score }}%</span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features py-5">
+    <h2 class="mb-4 text-center">Platform features</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card p-4 rounded-4 shadow-sm">
+                <i class="fa-solid fa-clock fa-2x text-primary"></i>
+                <h5 class="mt-3">Timed quizzes</h5>
+                <p>Students experience a polished exam flow with countdown timers and auto-submit support.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card p-4 rounded-4 shadow-sm">
+                <i class="fa-solid fa-chart-line fa-2x text-primary"></i>
+                <h5 class="mt-3">Analytics</h5>
+                <p>Live performance charts, attempt history, leaderboards, and pass/fail reports.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card p-4 rounded-4 shadow-sm">
+                <i class="fa-solid fa-users fa-2x text-primary"></i>
+                <h5 class="mt-3">Admin controls</h5>
+                <p>Admin can create quizzes, manage questions, review users, and export performance data.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats py-5 bg-white rounded-4 shadow-sm">
+    <div class="row text-center">
+        <div class="col-md-4">
+            <h3>120+</h3>
+            <p>Quizzes available</p>
+        </div>
+        <div class="col-md-4">
+            <h3>5K+</h3>
+            <p>Students registered</p>
+        </div>
+        <div class="col-md-4">
+            <h3>98%</h3>
+            <p>Completion rate</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

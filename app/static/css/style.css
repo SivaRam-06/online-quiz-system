@@ -1,0 +1,80 @@
+:root {
+    color-scheme: dark;
+    --bg: #f8fbff;
+    --surface: rgba(255, 255, 255, 0.94);
+    --surface-soft: rgba(248, 249, 255, 0.85);
+    --border: rgba(112, 123, 143, 0.16);
+    --text: #1f2a37;
+    --muted: #6c7a89;
+    --primary: #4f8bff;
+    --secondary: #6c63ff;
+}
+
+body {
+    background: radial-gradient(circle at top left, rgba(79, 139, 255, 0.18), transparent 25%),
+        linear-gradient(180deg, #f8fbff 0%, #f1f6ff 100%);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.bg-soft {
+    background-color: rgba(255,255,255,.88);
+}
+
+.hero {
+    padding: 4rem 0;
+}
+
+.hero-card {
+    background: linear-gradient(145deg, rgba(79, 139, 255, 0.9), rgba(111, 93, 255, 0.9));
+    color: #fff;
+}
+
+.feature-card, .metric-card, .report-card, .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.card {
+    border: none;
+}
+
+.quiz-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(18, 50, 90, 0.14);
+}
+
+.auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+input.form-control, textarea.form-control, select.form-select {
+    border-radius: 1rem;
+}
+
+button.btn {
+    border-radius: 1rem;
+}
+
+.list-group-item.active {
+    background: linear-gradient(90deg, rgba(79,139,255,1), rgba(111,93,255,1));
+    border: none;
+}
+
+.review-item {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+}
+
+.question-card {
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .hero, .features, .stats {padding: 2rem 0;}
+}
