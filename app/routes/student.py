@@ -39,7 +39,12 @@ def quiz_detail(quiz_id):
 @login_required
 def start_quiz(quiz_id):
     quiz = Quiz.query.get_or_404(quiz_id)
-    attempt = QuizAttempt(user_id=current_user.id, quiz_id=quiz.id, start_time=datetime.utcnow())
+    attempt = QuizAttempt(
+        user_id=current_user.id,
+        quiz_id=quiz.id,
+        start_time=datetime.utcnow(),
+        status='In Progress'
+    )
     db.session.add(attempt)
     db.session.commit()
     return redirect(url_for('student.take_quiz', attempt_id=attempt.id))
@@ -85,7 +90,7 @@ def save_answer(attempt_id):
 @login_required
 def submit_quiz(attempt_id):
     attempt = QuizAttempt.query.get_or_404(attempt_id)
-    if attempt.user_id != current_user.id or attempt.status != 'In Progress':
+    if attempt.user_id != current_user.id or attempt.status == 'Completed':
         flash('Cannot submit this quiz.', 'warning')
         return redirect(url_for('student.dashboard'))
     answers = {answer.question_id: answer for answer in attempt.answers}

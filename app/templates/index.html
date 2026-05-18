@@ -3,7 +3,7 @@
 {% block title %}QuizAura - Modern Exam Platform{% endblock %}
 
 {% block content %}
-<section class="hero pb-5">
+<section class="hero pb-5 animate-fade" data-animate="fade">
     <div class="row align-items-center">
         <div class="col-lg-6">
             <h1 class="display-5 fw-bold">Build knowledge, prove skills, and compete in real-time quizzes.</h1>
@@ -12,7 +12,7 @@
             <a href="{{ url_for('student.quizzes') }}" class="btn btn-outline-light btn-lg">Browse quizzes</a>
         </div>
         <div class="col-lg-6 text-center">
-            <div class="hero-card p-4 shadow-lg rounded-4 bg-gradient">
+            <div class="hero-card p-4 shadow-lg rounded-4 bg-gradient animate-card" data-animate="card">
                 <h2 class="fw-semibold">Popular quizzes</h2>
                 <div class="list-group list-group-flush">
                     {% for quiz in featured %}
@@ -32,25 +32,25 @@
     </div>
 </section>
 
-<section class="features py-5">
+<section class="features py-5 animate-up" data-animate="up">
     <h2 class="mb-4 text-center">Platform features</h2>
     <div class="row g-4">
         <div class="col-md-4">
-            <div class="feature-card p-4 rounded-4 shadow-sm">
+            <div class="feature-card p-4 rounded-4 shadow-sm animate-card" data-animate="card">
                 <i class="fa-solid fa-clock fa-2x text-primary"></i>
                 <h5 class="mt-3">Timed quizzes</h5>
                 <p>Students experience a polished exam flow with countdown timers and auto-submit support.</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="feature-card p-4 rounded-4 shadow-sm">
+            <div class="feature-card p-4 rounded-4 shadow-sm animate-card" data-animate="card">
                 <i class="fa-solid fa-chart-line fa-2x text-primary"></i>
                 <h5 class="mt-3">Analytics</h5>
                 <p>Live performance charts, attempt history, leaderboards, and pass/fail reports.</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="feature-card p-4 rounded-4 shadow-sm">
+            <div class="feature-card p-4 rounded-4 shadow-sm animate-card" data-animate="card">
                 <i class="fa-solid fa-users fa-2x text-primary"></i>
                 <h5 class="mt-3">Admin controls</h5>
                 <p>Admin can create quizzes, manage questions, review users, and export performance data.</p>
@@ -59,7 +59,7 @@
     </div>
 </section>
 
-<section class="stats py-5 bg-white rounded-4 shadow-sm">
+<section class="stats py-5 bg-white rounded-4 shadow-sm animate-card" data-animate="card">
     <div class="row text-center">
         <div class="col-md-4">
             <h3>120+</h3>

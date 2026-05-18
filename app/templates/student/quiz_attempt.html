@@ -17,7 +17,7 @@
                 <button id="nextBtn" class="btn btn-outline-secondary">Next</button>
             </div>
             <form id="submitForm" action="{{ url_for('student.submit_quiz', attempt_id=attempt.id) }}" method="POST" class="mt-4">
-                {{ csrf_token() }}
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                 <button type="submit" class="btn btn-success w-100">Submit quiz</button>
             </form>
         </div>
@@ -66,18 +66,23 @@ function renderQuestion() {
     renderProgress();
 }
 
-const csrfToken = '{{ csrf_token() }}';
+const csrfToken = document.querySelector('input[name=csrf_token]')?.value || '';
 
 function saveAnswer(questionId, optionId) {
     state[currentIndex].answer = Number(optionId);
     const formData = new FormData();
     formData.append('question_id', questionId);
     formData.append('option_id', optionId);
+    formData.append('csrf_token', csrfToken);
     fetch(`{{ url_for('student.save_answer', attempt_id=attempt.id) }}`, {
         method:'POST',
-        headers: {'X-CSRFToken': csrfToken},
+        credentials: 'same-origin',
         body: formData
-    }).then(() => console.log('Answer saved'));
+    }).then(response => {
+        if (!response.ok) {
+            console.error('Failed to save answer', response.statusText);
+        }
+    }).catch(error => console.error('Save error', error));
 }
 
 function renderProgress() {
